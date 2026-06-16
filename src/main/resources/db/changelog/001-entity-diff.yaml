@@ -1,0 +1,121 @@
+databaseChangeLog:
+- changeSet:
+    id: 1781532763942-1
+    author: abhishek (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            autoIncrement: true
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: shortened_urlPK
+            name: id
+            type: BIGINT
+        - column:
+            constraints:
+              nullable: false
+            name: created_at
+            type: TIMESTAMP(6) WITH TIME ZONE
+        - column:
+            name: deleted_at
+            type: TIMESTAMP(6) WITH TIME ZONE
+        - column:
+            constraints:
+              nullable: false
+            name: updated_at
+            type: TIMESTAMP(6) WITH TIME ZONE
+        - column:
+            constraints:
+              nullable: false
+            name: full_url
+            type: TEXT
+        - column:
+            constraints:
+              nullable: false
+            name: user_id
+            type: BIGINT
+        tableName: shortened_url
+- changeSet:
+    id: 1781532763942-2
+    author: abhishek (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            autoIncrement: true
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: usersPK
+            name: id
+            type: BIGINT
+        - column:
+            constraints:
+              nullable: false
+            name: created_at
+            type: TIMESTAMP(6) WITH TIME ZONE
+        - column:
+            name: deleted_at
+            type: TIMESTAMP(6) WITH TIME ZONE
+        - column:
+            constraints:
+              nullable: false
+            name: updated_at
+            type: TIMESTAMP(6) WITH TIME ZONE
+        - column:
+            constraints:
+              nullable: false
+            name: email
+            type: VARCHAR(255)
+        - column:
+            name: email_verified
+            type: BOOLEAN
+        - column:
+            name: is_active
+            type: BOOLEAN
+        - column:
+            name: last_login_at
+            type: TIMESTAMP(6) WITH TIME ZONE
+        - column:
+            constraints:
+              nullable: false
+            name: name
+            type: VARCHAR(100)
+        - column:
+            constraints:
+              nullable: false
+            name: password
+            type: VARCHAR(255)
+        tableName: users
+- changeSet:
+    id: 1781532763942-3
+    author: abhishek (generated)
+    changes:
+    - addUniqueConstraint:
+        columnNames: id, full_url, deleted_at
+        constraintName: unique_id_full_url
+        tableName: shortened_url
+- changeSet:
+    id: 1781532763942-4
+    author: abhishek (generated)
+    changes:
+    - addUniqueConstraint:
+        columnNames: email, deleted_at
+        constraintName: unique_user_email_deleted_at
+        tableName: users
+- changeSet:
+    id: 1781532763942-5
+    author: abhishek (generated)
+    changes:
+    - addForeignKeyConstraint:
+        baseColumnNames: user_id
+        baseTableName: shortened_url
+        constraintName: FKepw86fj39qpv4ccqnxqwbmbqg
+        deferrable: false
+        initiallyDeferred: false
+        referencedColumnNames: id
+        referencedTableName: users
+        validate: true
+
